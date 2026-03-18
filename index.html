@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escritura Cursiva Preescolar</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #c8f0ff;
+    --ocean: #4fc3f7;
+    --deep: #0288d1;
+    --sun: #ffd54f;
+    --coral: #ff7043;
+    --mint: #81c784;
+    --lavender: #ce93d8;
+    --white: #ffffff;
+    --text: #1a3a4a;
+    --card: #ffffffcc;
+    --radius: 18px;
+    --shadow: 0 4px 16px rgba(0,0,0,0.12);
+
+    /* Colores por consonante */
+    --c-m: #e53935; --c-m-s: #b71c1c;
+    --c-p: #1e88e5; --c-p-s: #0d47a1;
+    --c-l: #43a047; --c-l-s: #1b5e20;
+    --c-s: #fb8c00; --c-s-s: #e65100;
+    --c-t: #8e24aa; --c-t-s: #4a148c;
+    --c-n: #00897b; --c-n-s: #004d40;
+    --c-c: #e91e63; --c-c-s: #880e4f;
+    --c-q: #d81b60; --c-q-s: #880e4f;
+    --c-g: #3949ab; --c-g-s: #1a237e;
+    --c-b: #00acc1; --c-b-s: #006064;
+    --c-d: #f4511e; --c-d-s: #bf360c;
+    --c-f: #7cb342; --c-f-s: #33691e;
+    --c-r: #c0ca33; --c-r-s: #827717;
+    --c-ch: #6d4c41; --c-ch-s: #3e2723;
+    --c-ll: #546e7a; --c-ll-s: #263238;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #c8f0ff 0%, #e8f5e9 50%, #fff9c4 100%);
+    color: var(--text);
+    padding: 16px;
+  }
+
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::before {
+    width: 320px; height: 180px;
+    background: var(--ocean);
+    top: -60px; left: -80px;
+    filter: blur(40px);
+  }
+  body::after {
+    width: 280px; height: 160px;
+    background: var(--sun);
+    bottom: -60px; right: -60px;
+    filter: blur(40px);
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(28px, 6vw, 52px);
+    color: var(--deep);
+    text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(4,136,209,0.15);
+    line-height: 1.1;
+  }
+  header p {
+    font-size: clamp(13px, 2.5vw, 17px);
+    color: #4a7a8a;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  button {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(14px, 2.8vw, 19px);
+    padding: 10px 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    letter-spacing: 0.3px;
+  }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.15); }
+
+  .btn-modo { background: var(--white); color: var(--deep); border: 2.5px solid var(--ocean); }
+  .btn-modo.active { background: var(--deep); color: #fff; border-color: var(--deep); }
+  .btn-limpiar { background: #ffccbc; color: #bf360c; }
+  .btn-unir    { background: var(--mint); color: #1b5e20; }
+  .btn-leer    { background: var(--sun); color: #5d4037; }
+  .btn-imprimir{ background: var(--lavender); color: #4a148c; }
+  .btn-borrar  { background: #ffcdd2; color: #b71c1c; }
+  button:hover:not(:active) { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.14); }
+
+  .canvas-wrap {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  canvas#lienzo {
+    width: 100%;
+    height: clamp(140px, 28vw, 220px);
+    border-radius: 10px;
+    border: 2.5px dashed var(--ocean);
+    background: #f9fdff;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .canvas-hint {
+    font-size: 11px;
+    color: #90caf9;
+    text-align: right;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .palabra-box {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 20px;
+    text-align: center;
+    margin-bottom: 14px;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: clamp(28px, 6vw, 44px);
+    background: var(--deep);
+    color: #fff;
+    border-radius: 12px;
+    padding: 4px 14px;
+    animation: popIn 0.18s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 3px 0 rgba(2,88,141,0.3);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+  .placeholder-text {
+    color: #b0bec5;
+    font-size: clamp(15px,3vw,20px);
+    font-weight: 600;
+  }
+
+  /* ── LEYENDA DE CONSONANTES ── */
+  .leyenda {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .leyenda-titulo {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(13px,2.8vw,17px);
+    color: var(--deep);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .leyenda-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(11px,2vw,14px);
+    color: var(--text);
+  }
+  .leyenda-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid rgba(0,0,0,0.1);
+  }
+
+  /* ── SÍLABAS ── */
+  .silabas-section {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 12px;
+  }
+  .silabas-titulo {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(16px, 3.5vw, 22px);
+    color: var(--deep);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .grupo-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(11px, 2vw, 14px);
+    color: #78909c;
+    text-align: center;
+    width: 100%;
+    margin-top: 8px;
+    margin-bottom: 2px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .silabas-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+  .silaba {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: clamp(18px, 4vw, 26px);
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+    color: #fff;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.18);
+    user-select: none;
+  }
+  .silaba:hover { transform: translateY(-3px) scale(1.07); }
+  .silaba:active { transform: translateY(1px); }
+  .silaba.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  /* Colores por consonante */
+  .c-m  { background: var(--c-m);  box-shadow: 0 3px 0 var(--c-m-s); }
+  .c-p  { background: var(--c-p);  box-shadow: 0 3px 0 var(--c-p-s); }
+  .c-l  { background: var(--c-l);  box-shadow: 0 3px 0 var(--c-l-s); }
+  .c-s  { background: var(--c-s);  box-shadow: 0 3px 0 var(--c-s-s); }
+  .c-t  { background: var(--c-t);  box-shadow: 0 3px 0 var(--c-t-s); }
+  .c-n  { background: var(--c-n);  box-shadow: 0 3px 0 var(--c-n-s); }
+  .c-c  { background: var(--c-c);  box-shadow: 0 3px 0 var(--c-c-s); }
+  .c-q  { background: var(--c-q);  box-shadow: 0 3px 0 var(--c-q-s); }
+  .c-g  { background: var(--c-g);  box-shadow: 0 3px 0 var(--c-g-s); }
+  .c-b  { background: var(--c-b);  box-shadow: 0 3px 0 var(--c-b-s); }
+  .c-d  { background: var(--c-d);  box-shadow: 0 3px 0 var(--c-d-s); }
+  .c-f  { background: var(--c-f);  box-shadow: 0 3px 0 var(--c-f-s); }
+  .c-r  { background: var(--c-r);  box-shadow: 0 3px 0 var(--c-r-s); }
+  .c-ch { background: var(--c-ch); box-shadow: 0 3px 0 var(--c-ch-s); }
+  .c-ll { background: var(--c-ll); box-shadow: 0 3px 0 var(--c-ll-s); }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25%      { transform: translateX(-6px); }
+    75%      { transform: translateX(6px); }
+  }
+
+  /* ── CONFETI ── */
+  #confeti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 10px; }
+    .btn-row { gap: 6px; }
+    button { padding: 9px 13px; }
+    .silaba { padding: 7px 11px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .btn-row, .silabas-section, .leyenda, header p, .canvas-hint { display: none; }
+    canvas#lienzo { height: 280px; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confeti-canvas"></canvas>
+<div class="container">
+
+  <header>
+    <h1>✏️ Escritura Cursiva Preescolar</h1>
+    <p>Elige 2 sílabas para formar una palabra ¡y practica escribir!</p>
+  </header>
+
+  <div class="btn-row">
+    <button class="btn-modo active" id="modoSilabas">🔡 Modo Sílabas</button>
+    <button class="btn-modo" id="modoEscritura">✏️ Modo Escritura</button>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-limpiar" id="limpiar">🗑️ Limpiar</button>
+    <button class="btn-borrar" id="borrarUltima">⬅️ Borrar</button>
+    <button class="btn-unir" id="unir">📋 Ver en pizarrón</button>
+    <button class="btn-leer" id="leer">🔊 Leer</button>
+    <button class="btn-imprimir" id="imprimir">🖨️ Imprimir</button>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="lienzo"></canvas>
+    <div class="canvas-hint" id="canvasHint">← Activa "Modo Escritura" para dibujar</div>
+  </div>
+
+  <div class="palabra-box" id="palabraBox">
+    <span class="placeholder-text" id="placeholder">Toca una sílaba para empezar 👇</span>
+  </div>
+
+  <!-- Leyenda de colores -->
+  <div class="leyenda">
+    <div class="leyenda-titulo">🎨 Colores por consonante</div>
+    <div class="leyenda-grid" id="leyendaGrid"></div>
+  </div>
+
+  <div class="silabas-section">
+    <div class="silabas-titulo">🎈 Elige una sílaba</div>
+    <div class="silabas-grid" id="silabas"></div>
+  </div>
+
+</div>
+
+<script>
+  /* ─────────── CANVAS PRINCIPAL ─────────── */
+  const canvas = document.getElementById('lienzo');
+  const ctx = canvas.getContext('2d');
+  const CANVAS_W = 900, CANVAS_H = 220;
+  canvas.width = CANVAS_W; canvas.height = CANVAS_H;
+
+  let drawing = false, lastX = 0, lastY = 0;
+  let palabraArr = [];
+  let modo = 'silabas';
+
+  const diccionario = {
+    'mama':'mamá','papa':'papá','nene':'nene','nena':'nena',
+    'lola':'Lola','lolo':'Lolo','pipi':'pipí','mami':'mami',
+    'papi':'papi','mine':'mine','solo':'solo','sala':'sala'
+  };
+
+  /* ─────────── GRUPOS DE SÍLABAS con clase CSS ─────────── */
+  const grupos = [
+    { label: 'M — Rojo', clase: 'c-m', color: '#e53935', silabas: ['ma','me','mi','mo','mu'] },
+    { label: 'P — Azul', clase: 'c-p', color: '#1e88e5', silabas: ['pa','pe','pi','po','pu'] },
+    { label: 'L — Verde', clase: 'c-l', color: '#43a047', silabas: ['la','le','li','lo','lu'] },
+    { label: 'S — Naranja', clase: 'c-s', color: '#fb8c00', silabas: ['sa','se','si','so','su'] },
+    { label: 'T — Morado', clase: 'c-t', color: '#8e24aa', silabas: ['ta','te','ti','to','tu'] },
+    { label: 'N — Verde azul', clase: 'c-n', color: '#00897b', silabas: ['na','ne','ni','no','nu'] },
+    { label: 'C — Rosa', clase: 'c-c', color: '#e91e63', silabas: ['ca','ce','ci','co','cu'] },
+    { label: 'QU — Rosa oscuro', clase: 'c-q', color: '#d81b60', silabas: ['que','qui'] },
+    { label: 'G — Índigo', clase: 'c-g', color: '#3949ab', silabas: ['ga','ge','gi','go','gu'] },
+    { label: 'B — Cian', clase: 'c-b', color: '#00acc1', silabas: ['ba','be','bi','bo','bu'] },
+    { label: 'D — Naranja quemado', clase: 'c-d', color: '#f4511e', silabas: ['da','de','di','do','du'] },
+    { label: 'F — Lima', clase: 'c-f', color: '#7cb342', silabas: ['fa','fe','fi','fo','fu'] },
+    { label: 'R — Amarillo', clase: 'c-r', color: '#c0ca33', silabas: ['ra','re','ri','ro','ru'] },
+    { label: 'CH — Café', clase: 'c-ch', color: '#6d4c41', silabas: ['cha','che','chi','cho','chu'] },
+    { label: 'LL — Gris azul', clase: 'c-ll', color: '#546e7a', silabas: ['lla','lle','lli','llo','llu'] },
+  ];
+
+  /* ── Leyenda ── */
+  const leyendaGrid = document.getElementById('leyendaGrid');
+  grupos.forEach(g => {
+    const cons = g.label.split(' — ')[0];
+    const item = document.createElement('div');
+    item.className = 'leyenda-item';
+    item.innerHTML = `<div class="leyenda-dot" style="background:${g.color}"></div>${cons}`;
+    leyendaGrid.appendChild(item);
+  });
+
+  /* ── Render sílabas agrupadas ── */
+  const silabasDiv = document.getElementById('silabas');
+  grupos.forEach(g => {
+    const lbl = document.createElement('div');
+    lbl.className = 'grupo-label';
+    lbl.textContent = g.label;
+    silabasDiv.appendChild(lbl);
+    g.silabas.forEach(s => {
+      const d = document.createElement('div');
+      d.className = `silaba ${g.clase}`;
+      d.textContent = s;
+      d.onclick = () => {
+        if (modo !== 'silabas') return;
+        if (palabraArr.length >= 2) {
+          d.style.animation = 'shake 0.3s';
+          setTimeout(() => d.style.animation = '', 350);
+          return;
+        }
+        palabraArr.push(s);
+        actualizarPalabra();
+        if (palabraArr.length >= 2) {
+          document.querySelectorAll('.silaba').forEach(el => el.classList.add('disabled'));
+        }
+      };
+      silabasDiv.appendChild(d);
+    });
+  });
+
+  function actualizarPalabra() {
+    const box = document.getElementById('palabraBox');
+    box.innerHTML = '';
+    if (palabraArr.length < 2) {
+      document.querySelectorAll('.silaba').forEach(el => el.classList.remove('disabled'));
+    }
+    if (!palabraArr.length) {
+      const sp = document.createElement('span');
+      sp.className = 'placeholder-text';
+      sp.textContent = 'Elige 2 sílabas para formar una palabra 👇';
+      box.appendChild(sp);
+    } else {
+      palabraArr.forEach(s => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = s;
+        box.appendChild(chip);
+      });
+      if (palabraArr.length === 2) {
+        const hint = document.createElement('span');
+        hint.className = 'placeholder-text';
+        hint.style.fontSize = '13px';
+        hint.style.display = 'block';
+        hint.style.width = '100%';
+        hint.textContent = '¡Listo! Toca "Ver en pizarrón" 🎉';
+        box.appendChild(hint);
+      }
+    }
+  }
+
+  /* ─────────── SONIDO GANADOR (Web Audio API) ─────────── */
+  function tocarSonidoGanador() {
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+
+      const notas = [
+        { freq: 523.25, t: 0,    dur: 0.12 },  // C5
+        { freq: 659.25, t: 0.12, dur: 0.12 },  // E5
+        { freq: 783.99, t: 0.24, dur: 0.12 },  // G5
+        { freq: 1046.5, t: 0.36, dur: 0.28 },  // C6
+        { freq: 783.99, t: 0.64, dur: 0.10 },  // G5
+        { freq: 1046.5, t: 0.74, dur: 0.40 },  // C6 largo
+      ];
+
+      notas.forEach(({ freq, t, dur }) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.connect(gain); gain.connect(ac.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ac.currentTime + t);
+        gain.gain.setValueAtTime(0, ac.currentTime + t);
+        gain.gain.linearRampToValueAtTime(0.35, ac.currentTime + t + 0.02);
+        gain.gain.linearRampToValueAtTime(0, ac.currentTime + t + dur);
+        osc.start(ac.currentTime + t);
+        osc.stop(ac.currentTime + t + dur + 0.01);
+      });
+    } catch(e) { console.warn('Audio no disponible:', e); }
+  }
+
+  /* ─────────── CONFETI ─────────── */
+  const confCanvas = document.getElementById('confeti-canvas');
+  const confCtx = confCanvas.getContext('2d');
+  let confParticles = [];
+  let confAnimId = null;
+
+  function iniciarConfeti() {
+    confCanvas.width = window.innerWidth;
+    confCanvas.height = window.innerHeight;
+    confParticles = [];
+
+    const colores = ['#ef5350','#42a5f5','#66bb6a','#ffa726','#ab47bc',
+                     '#ffd54f','#26c6da','#ff7043','#9ccc65','#ec407a'];
+    const formas = ['rect','circle','triangle'];
+
+    for (let i = 0; i < 160; i++) {
+      confParticles.push({
+        x: Math.random() * confCanvas.width,
+        y: -20 - Math.random() * 200,
+        w: 8 + Math.random() * 10,
+        h: 5 + Math.random() * 8,
+        color: colores[Math.floor(Math.random() * colores.length)],
+        forma: formas[Math.floor(Math.random() * formas.length)],
+        speed: 3 + Math.random() * 5,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.2,
+        vx: (Math.random() - 0.5) * 3,
+        opacity: 1,
+      });
+    }
+    if (confAnimId) cancelAnimationFrame(confAnimId);
+    animarConfeti();
+
+    // detener a los 4 segundos
+    setTimeout(() => {
+      cancelAnimationFrame(confAnimId);
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      confParticles = [];
+    }, 4000);
+  }
+
+  function animarConfeti() {
+    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    confParticles.forEach(p => {
+      p.y += p.speed;
+      p.x += p.vx;
+      p.angle += p.spin;
+      if (p.y > confCanvas.height) { p.y = -20; p.x = Math.random() * confCanvas.width; }
+
+      confCtx.save();
+      confCtx.globalAlpha = p.opacity;
+      confCtx.translate(p.x, p.y);
+      confCtx.rotate(p.angle);
+      confCtx.fillStyle = p.color;
+
+      if (p.forma === 'rect') {
+        confCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      } else if (p.forma === 'circle') {
+        confCtx.beginPath();
+        confCtx.arc(0, 0, p.w/2, 0, Math.PI*2);
+        confCtx.fill();
+      } else {
+        confCtx.beginPath();
+        confCtx.moveTo(0, -p.h/2);
+        confCtx.lineTo(p.w/2, p.h/2);
+        confCtx.lineTo(-p.w/2, p.h/2);
+        confCtx.closePath();
+        confCtx.fill();
+      }
+      confCtx.restore();
+    });
+    confAnimId = requestAnimationFrame(animarConfeti);
+  }
+
+  /* ─────────── PIZARRÓN ─────────── */
+  function predecir() {
+    if (!palabraArr.length) return;
+    const base = palabraArr.join('');
+    const pred = diccionario[base] || base;
+    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.font = "bold 88px 'Caveat', cursive";
+    ctx.fillStyle = '#0288d1';
+    ctx.fillText(pred, 24, 150);
+
+    // ¡Celebración!
+    tocarSonidoGanador();
+    iniciarConfeti();
+  }
+
+  /* ─────────── CANVAS ESCRITURA ─────────── */
+  function escala(e) {
+    const r = canvas.getBoundingClientRect();
+    const scX = CANVAS_W / r.width, scY = CANVAS_H / r.height;
+    const cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    return { x: cx * scX, y: cy * scY };
+  }
+  function startDraw(e)  { if (modo !== 'escritura') return; drawing = true; ({x:lastX,y:lastY} = escala(e)); }
+  function doDraw(e)     {
+    if (!drawing || modo !== 'escritura') return;
+    e.preventDefault();
+    const p = escala(e);
+    ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y);
+    ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#0288d1'; ctx.stroke();
+    lastX = p.x; lastY = p.y;
+  }
+  function stopDraw() { drawing = false; }
+
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', doDraw);
+  canvas.addEventListener('mouseup', stopDraw);
+  canvas.addEventListener('mouseleave', stopDraw);
+  canvas.addEventListener('touchstart', startDraw, { passive: true });
+  canvas.addEventListener('touchmove', doDraw, { passive: false });
+  canvas.addEventListener('touchend', stopDraw);
+
+  /* ─────────── BOTONES ─────────── */
+  document.getElementById('modoSilabas').onclick = () => {
+    modo = 'silabas';
+    document.getElementById('modoSilabas').classList.add('active');
+    document.getElementById('modoEscritura').classList.remove('active');
+    document.getElementById('canvasHint').textContent = '← Activa "Modo Escritura" para dibujar';
+    canvas.style.cursor = 'default';
+  };
+  document.getElementById('modoEscritura').onclick = () => {
+    modo = 'escritura';
+    document.getElementById('modoEscritura').classList.add('active');
+    document.getElementById('modoSilabas').classList.remove('active');
+    document.getElementById('canvasHint').textContent = '✏️ Dibuja en el pizarrón';
+    canvas.style.cursor = 'crosshair';
+  };
+
+  document.getElementById('limpiar').onclick = () => {
+    palabraArr = [];
+    actualizarPalabra();
+    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+  };
+  document.getElementById('borrarUltima').onclick = () => {
+    if (palabraArr.length) { palabraArr.pop(); actualizarPalabra(); }
+  };
+  document.getElementById('unir').onclick = predecir;
+  document.getElementById('leer').onclick = () => {
+    if (!palabraArr.length) return;
+    const u = new SpeechSynthesisUtterance(palabraArr.join(''));
+    u.lang = 'es-MX'; speechSynthesis.speak(u);
+  };
+  document.getElementById('imprimir').onclick = () => {
+    if (!palabraArr.length) { alert('¡Forma una palabra primero! 😊'); return; }
+    const texto = palabraArr.join('');
+    const v = window.open('', '_blank');
+    v.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+    <title>Hoja de práctica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
+    <style>
+      body{font-family:'Nunito',sans-serif;text-align:center;padding:30px;background:#fff;}
+      h1{font-family:'Fredoka One',cursive;font-size:40px;color:#0288d1;margin-bottom:8px;}
+      .modelo{font-family:'Caveat',cursive;font-weight:700;font-size:90px;color:#ef5350;margin:24px 0;letter-spacing:6px;}
+      .linea{border-bottom:2.5px dashed #90caf9;width:88%;margin:22px auto;height:64px;}
+      .estrella{font-size:28px;margin-top:20px;}
+      @media print{button{display:none;}}
+    </style></head><body>
+    <h1>✏️ Hoja de Práctica</h1>
+    <p style="color:#78909c;font-size:18px;">Repasa y escribe la palabra</p>
+    <div class="modelo">${texto}</div>
+    <div class="linea"></div><div class="linea"></div><div class="linea"></div><div class="linea"></div>
+    <div class="estrella">⭐ ¡Excelente trabajo! ⭐</div>
+    <br><button onclick="window.print()" style="font-family:'Fredoka One',cursive;font-size:18px;padding:12px 28px;background:#0288d1;color:#fff;border:none;border-radius:50px;cursor:pointer;margin-top:10px;">Imprimir</button>
+    </body></html>`);
+    v.document.close();
+  };
+</script>
+</body>
+</html>
